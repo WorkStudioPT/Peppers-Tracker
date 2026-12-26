@@ -892,3 +892,22 @@ input[type="number"] { text-align: center; }
 }
 .img-zoomable:hover  { transform: scale(1.06); }
 .img-zoomable:active { transform: scale(0.97); opacity: 0.85; }
+
+/* Eventos, origem e estatísticas */
+.sc_box { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 10px; font-size: 12px; }
+.sc_section { margin: 6px 0; }
+.sc_section > summary { cursor: pointer; font-weight: 700; color: var(--green); padding: 6px 0; }
+.sc_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 0; }
+.sc_grid > * { min-width: 0; }
+.sc_full { grid-column: 1 / -1; }
+.sc_check { display: flex; gap: 8px; align-items: center; }
+.sc_check input { width: auto; }
+.sc_info { padding: 4px 0; }
+.sc_event { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.sc_event_head { display: flex; justify-content: space-between; gap: 8px; }
+.sc_link { background: none; border: none; cursor: pointer; color: var(--red); font-size: 10px; font-weight: 700; }
+.sc_photo { max-width: 120px; border-radius: 8px; margin-top: 6px; cursor: zoom-in; }
+.sc_actions { display: flex; gap: 8px; margin-top: 14px; }
+.sc_table_wrap { overflow-x: auto; }
+.sc_table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sc_table th, .sc_table td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }

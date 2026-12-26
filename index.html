@@ -6,7 +6,7 @@
     <title>Garden</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
     <link rel="icon" href="imagens/icon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -67,6 +67,7 @@
             <button class="tab-btn"        id="tab-tray"     onclick="switchTab('tray')">🌿 Tabuleiros</button>
             <button class="tab-btn"        id="tab-catalogo" onclick="switchTab('catalogo')">📚 Catálogo</button>
             <button class="tab-btn"        id="tab-nfc"      onclick="switchTab('nfc')">📡 NFC</button>
+            <button class="tab-btn"        id="tab-stats"    onclick="switchTab('stats')">📊 Estatísticas</button>
         </div>
 
         <!-- TAB: PEPPER TRACKER -->
@@ -109,6 +110,8 @@
                         <button id="cancelBtn" onclick="resetForm()" class="btn-ghost" style="display:none;flex:0 0 auto;height:44px">✕ Cancelar</button>
                     </div>
                     <div id="harvestInputContainer" style="display:none">
+                        <label class="field-label" style="color:var(--orange)">Peso total (g)</label>
+                        <input type="number" min="0" id="harvestWeight" style="margin-bottom:10px">
                         <label class="field-label" style="color:var(--orange)">Frutos por Planta</label>
                         <div id="individualPlantsContainer" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px"></div>
                         <div style="background:var(--orange-bg);border:1px solid #f0b070;color:var(--orange);padding:8px 12px;border-radius:8px;font-size:11px;font-weight:700;display:flex;justify-content:space-between">
@@ -213,6 +216,10 @@
             </div>
         </div>
 
+        <div id="panel-stats" style="display:none" class="fade-in">
+            <div id="sc_stats"></div>
+        </div>
+
     </div><!-- /app-wrap -->
 </div><!-- /appContent -->
 
@@ -234,6 +241,11 @@
                     <label class="field-label">Qtd.</label>
                     <input type="number" id="cellQty" value="1" min="1">
                 </div>
+            </div>
+            <div>
+                <label class="field-label">Planta do Tracker</label>
+                <select id="cellPlantSelect"></select>
+                <button type="button" id="sc_cellOpen" class="btn-ghost" style="margin-top:6px" onclick="scOpenPlant(parseInt(document.getElementById('cellPlantSelect').value))">Abrir ficha</button>
             </div>
             <div>
                 <label class="field-label">Notas</label>
@@ -344,6 +356,10 @@
                     <label class="field-label">Data Plantação</label>
                     <input type="date" id="nfcTagDate">
                 </div>
+            </div>
+            <div>
+                <label class="field-label">Planta do Tracker</label>
+                <select id="nfcTagPlant"></select>
             </div>
             <div>
                 <label class="field-label">Localização</label>
@@ -519,7 +535,15 @@
 
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js?v=6"></script>
+<script src="js/core.js?v=1"></script>
+<script src="js/catalogo.js?v=1"></script>
+<script src="js/historico.js?v=1"></script>
+<script src="js/tracker.js?v=1"></script>
+<script src="js/eventos.js?v=1"></script>
+<script src="js/tabuleiros.js?v=1"></script>
+<script src="js/nfc.js?v=1"></script>
+<script src="js/estatisticas.js?v=1"></script>
+<script src="js/auth.js?v=1"></script>
 
 </body>
 </html>
